@@ -1,0 +1,38 @@
+#include "raylib.h"
+
+int main() {
+    const int screenWidth = 800;
+    const int screenHeight = 450;
+
+    InitWindow(screenWidth, screenHeight, "Sprite Test");
+    SetTargetFPS(60);
+
+    // Load our 3 textures (filenames must match EXACTLY)
+    Texture2D background = LoadTexture("background.png");
+    Texture2D frieren    = LoadTexture("frieren.png");
+    Texture2D demon      = LoadTexture("demon.png");
+
+    while (!WindowShouldClose()) {
+        BeginDrawing();
+        ClearBackground(BLACK);
+
+        // Draw background at top-left
+        DrawTexture(background, 0, 0, WHITE);
+
+        // Draw Frieren on the left (scaled down a bit)
+        DrawTextureEx(frieren, (Vector2){100, 200}, 0.0f, 0.5f, WHITE);
+
+        // Draw Demon on the right (also scaled)
+        DrawTextureEx(demon, (Vector2){550, 170}, 0.0f, 0.5f, WHITE);
+
+        EndDrawing();
+    }
+
+    // Cleanup
+    UnloadTexture(background);
+    UnloadTexture(frieren);
+    UnloadTexture(demon);
+    CloseWindow();
+
+    return 0;
+}
